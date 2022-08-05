@@ -1,0 +1,85 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Protagonist : MonoBehaviour
+{
+    [SerializeField] bool isInAttackZone;
+
+    [Header("Components")]
+    CharacterController characterController;
+
+    [SerializeField] InputReaderSO inputReader;
+
+    MultiTargetManagerSO targetManagerSO;
+    [SerializeField] TransformAnchor actorTransform;
+    TransformAnchor targetTransform_Closest;
+
+    public TransformAnchor Target_Closest => targetTransform_Closest;
+
+    [SerializeField] float maxSpeed = 3f;
+    float currentSpeed = 0f;
+
+    public bool IsMoving => currentSpeed > 0f;
+    public bool IsRunning => currentSpeed / maxSpeed > 0.5f;
+
+    #region Unity Functions
+    private void Awake()
+    {
+        characterController = GetComponent<CharacterController>();
+        actorTransform.Provide(transform);
+        targetManagerSO = ScriptableObject.CreateInstance<MultiTargetManagerSO>();
+        targetManagerSO.SetActor(actorTransform);
+        targetManagerSO.SetTarget(TargetCondition.Closest);
+    }
+
+    void OnEnable()
+    {
+        inputReader.MoveEvent += Move;
+        inputReader.RotateEvent += Rotate;
+    }
+
+    void OnDisable()
+    {
+        inputReader.MoveEvent -= Move;
+        inputReader.RotateEvent -= Rotate;
+    }
+
+    void Update()
+    {
+        targetManagerSO.OnUpdate();
+    }
+
+    private void FixedUpdate()
+    {
+        inputReader.OnUpdate();
+    }
+    #endregion
+
+    #region Custom Functions
+    public void OnAttackTriggerChange(bool entered, GameObject who)
+    {
+        if (entered)
+        {
+            targetManagerSO.AddTarget(who.transform);
+        }
+        else
+        {
+            targetManagerSO.RemoveTarget(who.transform);
+        }
+
+        isInAttackZone = targetManagerSO.HasTarget;
+    }
+
+    private void Move(float inputSpeed)
+    {
+        currentSpeed = inputSpeed * maxSpeed * 100f;
+        characterController.SimpleMove(transform.forward * currentSpeed * Time.deltaTime);
+    }
+
+    void Rotate(Vector2 inputDirection)
+    {
+        transform.LookAt(transform.position + new Vector3(inputDirection.x, 0, inputDirection.y));
+    }
+    #endregion
+}
