@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65cb39943cf87b47a17cfa7fd31fa88, type: 3}
+  m_Name: Pool_Enemies
+  m_EditorClassIdentifier: 
+  _guid: 1d79c70c955fdef429ef02c8bc450a20
+  showNotes: 0
+  notes: 
+  prefab: {fileID: 0}
+  behaviour: 1
+  poolStartSize: 1
+  growthRate: 1
+  maxActive: 0
