@@ -80,6 +80,7 @@ public class Protagonist : MonoBehaviour
     void Rotate(Vector2 inputDirection)
     {
         transform.LookAt(transform.position + new Vector3(inputDirection.x, 0, inputDirection.y));
+        transform.rotation *= Quaternion.Euler(0, -45, 0);
     }
     #endregion
 }

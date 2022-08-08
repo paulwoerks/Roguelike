@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Default Material Palette
   m_EditorClassIdentifier: 
   array:
-  - {fileID: 2100000, guid: 25a9fb42d361f46ad89221f6d301e96e, type: 2}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 2100000, guid: 1e942c285a26a6c4b952323544717809, type: 2}
+  - {fileID: 2100000, guid: 6ca7b1720531d4e42b127a349acb89c8, type: 2}
+  - {fileID: 2100000, guid: 61993d4a8b6af8d4ab1ba8c3a384f80f, type: 2}
+  - {fileID: 2100000, guid: ffc1a752e087bd74aa5758b5016f6019, type: 2}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
