@@ -17,11 +17,16 @@ public class Protagonist : MonoBehaviour
 
     public TransformAnchor Target_Closest => targetTransform_Closest;
 
-    [SerializeField] float maxSpeed = 3f;
-    [SerializeField] float currentSpeed = 0f;
+    [SerializeField] float maxSpeed = 5f;
+    [SerializeField] float gravity = 3f;
+    float currentSpeed = 0f;
+
+    float currentGravity;
+
+    public bool IsGrounded => characterController.isGrounded;
 
     public bool IsMoving => currentSpeed > 0f;
-    public bool IsRunning => currentSpeed / maxSpeed > 0.9f;
+    public bool IsRunning => currentSpeed / maxSpeed >= 0.98f;
 
     #region Unity Functions
     private void Awake()
@@ -48,6 +53,7 @@ public class Protagonist : MonoBehaviour
     void Update()
     {
         targetManagerSO.OnUpdate();
+        UpdateGravity();
     }
 
     private void FixedUpdate()
@@ -74,7 +80,20 @@ public class Protagonist : MonoBehaviour
     private void Move(float inputSpeed)
     {
         currentSpeed = inputSpeed * maxSpeed;
-        characterController.SimpleMove(transform.forward * currentSpeed * 100f * Time.deltaTime);
+        //characterController.SimpleMove(transform.forward * currentSpeed * 100f * Time.deltaTime);
+        characterController.Move((transform.forward + new Vector3(0f, currentGravity, 0f)) * currentSpeed * Time.deltaTime);
+    }
+
+    void UpdateGravity()
+    {
+        if (IsGrounded)
+        {
+            float groundedGravity = -0.1f;
+            currentGravity = groundedGravity;
+        } else
+        {
+            currentGravity -= gravity;
+        }
     }
 
     void Rotate(Vector2 inputDirection)
