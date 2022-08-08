@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.44824827, g: 0.49827528, b: 0.57558227, a: 1}
+  m_IndirectSpecularColor: {r: 0.4482491, g: 0.49827605, b: 0.5755831, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -228,7 +228,9 @@ MonoBehaviour:
   inputReader: {fileID: 11400000, guid: 1018948987846a948bbcf3a1120d482c, type: 2}
   actorTransform: {fileID: 11400000, guid: 39ac0f357c92ed64ea162e6a1acedfd8, type: 2}
   maxSpeed: 5
-  gravity: 1
+  gravity: 9.8
+  coyoteTimeMax: 0.2
+  isGrounded: 0
 --- !u!114 &33840273
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4074,11 +4076,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 22420356, guid: b5097e1562b946e40985ba884db7d189, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 383.95587
+      value: 345.6885
       objectReference: {fileID: 0}
     - target: {fileID: 22420356, guid: b5097e1562b946e40985ba884db7d189, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 383.95587
+      value: 345.6885
       objectReference: {fileID: 0}
     - target: {fileID: 22420356, guid: b5097e1562b946e40985ba884db7d189, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -4086,7 +4088,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 22420356, guid: b5097e1562b946e40985ba884db7d189, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -422.35144
+      value: -380.2574
       objectReference: {fileID: 0}
     - target: {fileID: 22461286, guid: b5097e1562b946e40985ba884db7d189, type: 3}
       propertyPath: m_Pivot.x
@@ -4122,7 +4124,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 22461286, guid: b5097e1562b946e40985ba884db7d189, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 1535.8235
+      value: 1382.754
       objectReference: {fileID: 0}
     - target: {fileID: 22461286, guid: b5097e1562b946e40985ba884db7d189, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4158,7 +4160,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 22461286, guid: b5097e1562b946e40985ba884db7d189, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 767.91174
+      value: 691.377
       objectReference: {fileID: 0}
     - target: {fileID: 22461286, guid: b5097e1562b946e40985ba884db7d189, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -4506,7 +4508,7 @@ MonoBehaviour:
     ModeOverride: 0
     LensShift: {x: 0, y: 0}
     GateFit: 2
-    m_SensorSize: {x: 0.5625646, y: 1}
+    m_SensorSize: {x: 0.62483996, y: 1}
   m_Transitions:
     m_BlendHint: 0
     m_InheritPosition: 0

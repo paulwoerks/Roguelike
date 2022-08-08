@@ -23,7 +23,12 @@ public class Protagonist : MonoBehaviour
 
     float currentGravity;
 
-    public bool IsGrounded => characterController.isGrounded;
+    [SerializeField] float coyoteTimeMax = 0.2f;
+    float coyoteTime;
+
+    public bool isGrounded;
+
+    public bool IsGrounded => coyoteTime < coyoteTimeMax;
 
     public bool IsMoving => currentSpeed > 0f;
     public bool IsRunning => currentSpeed / maxSpeed >= 0.98f;
@@ -54,6 +59,7 @@ public class Protagonist : MonoBehaviour
     {
         targetManagerSO.OnUpdate();
         UpdateGravity();
+        isGrounded = IsGrounded;
     }
 
     private void FixedUpdate()
@@ -80,20 +86,27 @@ public class Protagonist : MonoBehaviour
     private void Move(float inputSpeed)
     {
         currentSpeed = inputSpeed * maxSpeed;
-        //characterController.SimpleMove(transform.forward * currentSpeed * 100f * Time.deltaTime);
-        characterController.Move((transform.forward + new Vector3(0f, currentGravity, 0f)) * currentSpeed * Time.deltaTime);
+        Vector3 movement = transform.forward * currentSpeed;
+        Vector3 _gravity = Vector3.down * gravity;
+        characterController.Move((movement + _gravity) * Time.deltaTime);
     }
 
     void UpdateGravity()
     {
+        CoyoteControl();
+
         if (IsGrounded)
-        {
-            float groundedGravity = -0.1f;
-            currentGravity = groundedGravity;
-        } else
-        {
-            currentGravity -= gravity;
-        }
+            currentGravity = -1f;
+        else
+            currentGravity -= gravity * Time.deltaTime;
+    }
+
+    void CoyoteControl()
+    {
+        if (characterController.isGrounded)
+            coyoteTime = 0f;
+        else
+            coyoteTime += Time.deltaTime;
     }
 
     void Rotate(Vector2 inputDirection)
