@@ -15,8 +15,8 @@ MonoBehaviour:
   _guid: 1d79c70c955fdef429ef02c8bc450a20
   showNotes: 0
   notes: 
-  prefab: {fileID: 0}
+  prefab: {fileID: 894111391091104730, guid: aa5f6b1d488b57744b6c151525b20872, type: 3}
+  startSize: 1
   behaviour: 1
-  poolStartSize: 1
   growthRate: 1
   maxActive: 0
