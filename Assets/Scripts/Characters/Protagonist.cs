@@ -18,10 +18,10 @@ public class Protagonist : MonoBehaviour
     public TransformAnchor Target_Closest => targetTransform_Closest;
 
     [SerializeField] float maxSpeed = 3f;
-    float currentSpeed = 0f;
+    [SerializeField] float currentSpeed = 0f;
 
     public bool IsMoving => currentSpeed > 0f;
-    public bool IsRunning => currentSpeed / maxSpeed > 0.5f;
+    public bool IsRunning => currentSpeed / maxSpeed > 0.9f;
 
     #region Unity Functions
     private void Awake()
@@ -73,8 +73,8 @@ public class Protagonist : MonoBehaviour
 
     private void Move(float inputSpeed)
     {
-        currentSpeed = inputSpeed * maxSpeed * 100f;
-        characterController.SimpleMove(transform.forward * currentSpeed * Time.deltaTime);
+        currentSpeed = inputSpeed * maxSpeed;
+        characterController.SimpleMove(transform.forward * currentSpeed * 100f * Time.deltaTime);
     }
 
     void Rotate(Vector2 inputDirection)
