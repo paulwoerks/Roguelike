@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65cb39943cf87b47a17cfa7fd31fa88, type: 3}
+  m_Name: Pool_Muzzle
+  m_EditorClassIdentifier: 
+  _guid: 7c1b4976017d331408988aefd052f488
+  showNotes: 0
+  notes: 
+  prefab: {fileID: 5481209962426476545, guid: 8d745aa2d9657844a9df512877360768, type: 3}
+  startSize: 1
+  behaviour: 1
+  growthRate: 1
+  maxActive: 0

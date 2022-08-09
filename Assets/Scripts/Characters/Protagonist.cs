@@ -13,9 +13,8 @@ public class Protagonist : MonoBehaviour
 
     MultiTargetManagerSO targetManagerSO;
     [SerializeField] TransformAnchor actorTransform;
-    TransformAnchor targetTransform_Closest;
 
-    public TransformAnchor TargetClosest => targetTransform_Closest;
+    public TransformAnchor TargetClosest => targetManagerSO.ClosestTarget;
 
     [SerializeField] float maxSpeed = 5f;
     [SerializeField] float gravity = 3f;

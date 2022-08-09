@@ -26,23 +26,18 @@ namespace Utils
 
     public static class Directions
     {
-        public static Vector3 GetDirectionVector(Vector3 from, Vector3 to)
+        public static Vector3 GetDirection(Vector3 from, Vector3 to)
         {
-            return (from - to).normalized;
+            return (to - from).normalized;
         }
 
-        public static Quaternion GetDirectionQuaternion(Vector3 from, Vector3 to)
-        {
-            return Quaternion.Euler(GetDirectionVector(from, to));
-        }
-
-        public static Transform GetClosestTarget(Vector3 startPoint, List<Transform> targets)
+        public static Transform GetClosestTransform(Vector3 origin, List<Transform> targets)
         {
             float closestDistance = float.MaxValue;
             Transform closestTransform = null;
             foreach (Transform endpoint in targets)
             {
-                float distance = Vector3.Distance(startPoint, endpoint.position);
+                float distance = Vector3.Distance(origin, endpoint.position);
                 if (distance < closestDistance)
                 {
                     closestDistance = distance;

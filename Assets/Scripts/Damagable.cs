@@ -13,24 +13,18 @@ public class Damagable : MonoBehaviour
     [Header("Listening To")]
     [SerializeField] IntEvent restoreHealth = default;
 
-    public bool Test()
-    {
-        return false;
-    }
     public bool GetHit { get; set; }
     public bool IsDead { get; set; }
 
     public event UnityAction<Transform> OnDie;
 
-    private void Awake()
-    {
-        if (currentHealthSO == null) currentHealthSO = ScriptableObject.CreateInstance<HealthSO>();
-
-        ResetHealth();
-    }
-
     private void OnEnable()
     {
+        if (currentHealthSO == null)
+            currentHealthSO = ScriptableObject.CreateInstance<HealthSO>();
+
+        ResetHealth();
+
         if (restoreHealth != null) restoreHealth.Subscribe(Heal);
     }
 
@@ -52,7 +46,7 @@ public class Damagable : MonoBehaviour
         IsDead = false;
     }
 
-    public void ReceiveAttack(int damage)
+    public void InflictDamage(int damage)
     {
         if (IsDead) return;
 
@@ -71,7 +65,14 @@ public class Damagable : MonoBehaviour
             if (deathEvent != null) deathEvent.Raise();
 
             currentHealthSO.SetCurrentHealth(maxHealth);
+
+            Despawn();
         }
+    }
+
+    void Despawn()
+    {
+        Pooler.Despawn(gameObject);
     }
 
     public void Heal(int health)
@@ -84,7 +85,7 @@ public class Damagable : MonoBehaviour
 
     public void Kill()
     {
-        ReceiveAttack(currentHealthSO.CurrentHealth);
+        InflictDamage(currentHealthSO.CurrentHealth);
     }
 
     public void Revive()
