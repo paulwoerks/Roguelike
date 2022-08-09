@@ -7,7 +7,7 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] TransformAnchor playerTransform;
     [SerializeField] PoolSO enemyPool;
     [SerializeField] Vector2 radius = new Vector2(5f, 10f);
-    [SerializeField] LayerMask groundMask;
+    [SerializeField] LayerMask environmentLayer;
 
     List<GameObject> enemies = new List<GameObject>();
 
@@ -17,43 +17,57 @@ public class EnemySpawner : MonoBehaviour
         {
             SpawnEnemy();
         }
+
+        if (Input.GetKeyDown(KeyCode.D))
+        {
+            DespawnEnemy();
+        }
     }
 
-    void SpawnEnemy()
+    public void SpawnEnemy()
     {
-        GameObject enemy = Pooler.Spawn(enemyPool, GetPosition(), Quaternion.identity);
+        SpawnObject(enemyPool);
+    }
+
+    public void DespawnEnemy()
+    {
+        if (enemies.Count > 0)
+        {
+            Pooler.Despawn(enemies[0]);
+        }
+    }
+
+
+    void SpawnObject(PoolSO pool)
+    {
+        Vector3 spawnPosition = GetPositionAround(playerTransform.Value.position, radius.x, radius.y); // Spawn around Radius
+        spawnPosition.y = GetEnvironmentHeight(spawnPosition, environmentLayer); // Set Height according to Map Height on this position
+
+        GameObject enemy = Pooler.Spawn(pool, spawnPosition, Quaternion.identity);
         enemy.transform.SetParent(transform);
         enemies.Add(enemy);
     }
 
-    Vector3 GetPosition()
+    Vector3 GetPositionAround(Vector3 origin, float minDistance, float maxDistance)
     {
-        float radius = Random.Range(this.radius.x, this.radius.y);
+        float radius = Random.Range(minDistance, maxDistance);
         float angle = Random.Range(0f, 360f);
-        Vector2 xzPosition = new Vector2(Mathf.Cos(angle) * radius, Mathf.Sin(angle) * radius);
 
-        Vector3 spawnPosition = new Vector3(xzPosition.x + playerTransform.Value.position.x, 0f, xzPosition.y + playerTransform.Value.position.z);
-
-        spawnPosition = GetHeight(spawnPosition);
-
-        return spawnPosition;
+        Vector3 position = new Vector3(Mathf.Cos(angle) * radius + origin.x, origin.y, Mathf.Sin(angle) * radius + origin.z);
+        
+        return position;
     }
 
-    Vector3 GetHeight(Vector3 spawnPosition)
+    float GetEnvironmentHeight(Vector3 horizontalPosition, LayerMask environmentLayer)
     {
-        Vector3 raycastPosition = new Vector3(spawnPosition.x, 500f, spawnPosition.z);
+        float raycastHeight = 500f;
+        horizontalPosition.y = raycastHeight;
 
-        // Shoot a Raycast to find the Y value on the ground
         RaycastHit hit;
-        if (Physics.Raycast(raycastPosition, Vector3.down, out hit, 600f, groundMask))
-        {
-            this.Log("HIT: " +  hit.collider.gameObject.name);
-            spawnPosition = new Vector3(spawnPosition.x, 500f - hit.distance, spawnPosition.z);
-            Debug.DrawLine(raycastPosition, spawnPosition, Color.red, 5f);
-            return spawnPosition;
-        }
 
-        this.LogWarning("No Ground found");
-        return spawnPosition;
+        if (Physics.Raycast(horizontalPosition, Vector3.down, out hit, raycastHeight, environmentLayer))
+            return raycastHeight - hit.distance;
+        this.LogWarning("Position is not on the Map");
+        return 0;
     }
 }

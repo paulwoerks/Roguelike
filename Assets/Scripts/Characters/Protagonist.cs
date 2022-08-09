@@ -26,8 +26,6 @@ public class Protagonist : MonoBehaviour
     [SerializeField] float coyoteTimeMax = 0.2f;
     float coyoteTime;
 
-    public bool isGrounded;
-
     public bool IsGrounded => coyoteTime < coyoteTimeMax;
 
     public bool IsMoving => currentSpeed > 0f;
@@ -59,7 +57,6 @@ public class Protagonist : MonoBehaviour
     {
         targetManagerSO.OnUpdate();
         UpdateGravity();
-        isGrounded = IsGrounded;
     }
 
     private void FixedUpdate()

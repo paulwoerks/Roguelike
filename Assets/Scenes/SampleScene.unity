@@ -132,12 +132,12 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 33840269}
-  - component: {fileID: 33840271}
-  - component: {fileID: 33840268}
-  - component: {fileID: 33840267}
   - component: {fileID: 33840272}
+  - component: {fileID: 33840271}
   - component: {fileID: 33840274}
   - component: {fileID: 33840273}
+  - component: {fileID: 33840268}
+  - component: {fileID: 33840267}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -208,7 +208,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 50
-  currentHealthSO: {fileID: 11400000, guid: 5e87d8c335e44d04eb6a8aa6fe30c12d, type: 2}
+  currentHealthSO: {fileID: 0}
   updateHealthUI: {fileID: 0}
   deathEvent: {fileID: 0}
   restoreHealth: {fileID: 0}
@@ -230,7 +230,6 @@ MonoBehaviour:
   maxSpeed: 5
   gravity: 9.8
   coyoteTimeMax: 0.2
-  isGrounded: 0
 --- !u!114 &33840273
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4284,7 +4283,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh52264
+  m_Name: pb_Mesh28650
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -4745,6 +4744,6 @@ MonoBehaviour:
   playerTransform: {fileID: 11400000, guid: 39ac0f357c92ed64ea162e6a1acedfd8, type: 2}
   enemyPool: {fileID: 11400000, guid: 1d79c70c955fdef429ef02c8bc450a20, type: 2}
   radius: {x: 5, y: 10}
-  groundMask:
+  environmentLayer:
     serializedVersion: 2
     m_Bits: 256
